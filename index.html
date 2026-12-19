@@ -143,6 +143,33 @@
     </ul>
   </section>
 
+  <!-- Exploded view: the layers of OneMuslim AI pull apart as you scroll -->
+  <section id="inside" class="explode" aria-labelledby="inside-title">
+    <div class="explode-sticky wrap">
+      <div class="explode-copy">
+        <p class="label">Inside OneMuslim AI</p>
+        <h2 id="inside-title">One answer, <em>five layers</em>.</h2>
+        <ol class="steps">
+        <li data-i="0"><span class="step-n">01</span><div><h3>Interface</h3><p>Streaming chat with role-based auth. Answers arrive token by token, each with its sources.</p><span class="step-tag">Streaming · Auth</span></div></li>
+        <li data-i="1"><span class="step-n">02</span><div><h3>API</h3><p>FastAPI service that runs the pipeline and streams results back.</p><span class="step-tag">FastAPI · Docker</span></div></li>
+        <li data-i="2"><span class="step-n">03</span><div><h3>Retrieval</h3><p>BM25 keyword search and dense embeddings, fused with RRF, then reranked.</p><span class="step-tag">BM25 · Dense · RRF</span></div></li>
+        <li data-i="3"><span class="step-n">04</span><div><h3>Validation</h3><p>Every claim is checked against the exact quoted source text before it is shown.</p><span class="step-tag">Claim checks</span></div></li>
+        <li data-i="4"><span class="step-n">05</span><div><h3>Knowledge</h3><p>Verified Qur'an, hadith and tafsir text, ingested and chunked into PostgreSQL.</p><span class="step-tag">PostgreSQL · Ingestion</span></div></li>
+        </ol>
+        <p class="explode-foot">Held together by <strong>1,200+ tests</strong>, Docker Compose and CI.</p>
+      </div>
+      <div class="explode-stage" aria-hidden="true">
+        <div class="stack3d">
+        <div class="xl" data-i="0"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>01</span>Interface</p></div>
+        <div class="xl" data-i="1"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>02</span>API</p></div>
+        <div class="xl" data-i="2"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>03</span>Retrieval</p></div>
+        <div class="xl" data-i="3"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>04</span>Validation</p></div>
+        <div class="xl" data-i="4"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>05</span>Knowledge</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="experience" class="wrap" aria-labelledby="exp-title">
     <h2 id="exp-title">Experience</h2>
     <ol class="exp">

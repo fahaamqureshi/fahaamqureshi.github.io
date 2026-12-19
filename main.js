@@ -133,6 +133,42 @@ function placePill(pill, target) {
   });
 })();
 
+// Exploded view: scroll drives how far the layers spread and which one is lit.
+(function explodedView() {
+  const sec = document.getElementById('inside');
+  if (!sec) return;
+  const layers = [...sec.querySelectorAll('.xl')];
+  const steps = [...sec.querySelectorAll('.steps li')];
+  const light = (i) => {
+    layers.forEach((l, k) => l.classList.toggle('on', k === i));
+    steps.forEach((s, k) => s.classList.toggle('on', k === i));
+  };
+  const wide = matchMedia('(min-width: 861px)').matches;
+  if (reduceMotion || !wide) {
+    // Static, already exploded. Hover a step or layer to light it.
+    [...layers, ...steps].forEach((el) => el.addEventListener('pointerenter', () => light(Number(el.dataset.i))));
+    light(0);
+    return;
+  }
+  sec.classList.add('scrolly');
+  const stack = sec.querySelector('.stack3d');
+  let last = -1;
+  const update = () => {
+    const r = sec.getBoundingClientRect();
+    const total = r.height - innerHeight;
+    const t = Math.min(1, Math.max(0, -r.top / total));
+    const p = Math.min(1, t / 0.35);                 // first 35%: pull apart
+    const eased = 1 - Math.pow(1 - p, 3);
+    stack.style.setProperty('--p', eased.toFixed(3));
+    sec.style.setProperty('--p', eased.toFixed(3));
+    const i = p < 1 ? -1 : Math.min(4, Math.floor((t - 0.35) / 0.13)); // then light layers top to bottom
+    if (i !== last) { last = i; light(i); }
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+
 const fxEnabled = document.documentElement.classList.contains('fx');
 const heroInner = document.getElementById('hero-inner');
 
