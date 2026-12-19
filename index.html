@@ -17,8 +17,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script>
-  // Effects only where they help: a fine pointer, no reduced-motion request.
-  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('js');
+  // Heavy effects only where they help: a real mouse and no reduced-motion request.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.documentElement.classList.add('fx');
   }
 </script>
@@ -26,36 +27,38 @@
 <body>
 <a class="skip" href="#work">Skip to work</a>
 
+<div class="top-blur" aria-hidden="true"></div>
 <header class="nav-wrap">
   <nav class="nav glass" aria-label="Main">
     <a class="mark" href="#top" aria-label="Fahaam Qureshi, home">FQ</a>
     <div class="nav-links">
       <span class="nav-pill" aria-hidden="true"></span>
       <a href="#work">Work</a>
+      <a href="#inside">Deep dive</a>
+      <a href="#index">Index</a>
       <a href="#experience">Experience</a>
-      <a href="#stack">Stack</a>
       <a href="#contact">Contact</a>
     </div>
-    <span class="status"><i></i>Open to work</span>
+    <button class="snd" type="button" aria-pressed="false" aria-label="Interface sounds" hidden><span class="snd-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="snd-reel" aria-hidden="true"><span>Off</span><span>On</span></span></button>
+    <a class="status" href="#contact"><i></i>Open to work</a>
   </nav>
 </header>
 
 <main id="top">
 
-  <!-- Hero: Liquid over a dot grid behind, Chrome Object monogram, Heatmap Reveal on load -->
+  <!-- HERO. Liquid behind, Chrome Object monogram, Heatmap Reveal on load. -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-bg" id="liquid" aria-hidden="true">
       <div class="liquid-content"><img src="assets/grid.svg" alt="" width="1600" height="900"></div>
     </div>
-    <div class="hero-inner wrap" id="hero-inner">
+    <div class="wrap hero-inner" id="hero-inner">
       <div class="hero-copy">
-        <p class="label">Software engineer · Islamabad, Pakistan</p>
-        <h1 id="hero-title">Fahaam Qureshi builds <em>AI</em>, <em>full-stack</em> and <em>XR</em> products, and ships them.</h1>
-        <p class="lead">RAG systems with 1,200+ tests. A live multiplayer game on Google Play. VR for multinational clients. 10+ client projects since 2021.</p>
-        <div class="cta">
-          <a class="btn btn-solid" href="mailto:fahaamtqureshi@gmail.com">Email me</a>
-          <a class="btn glass" href="https://www.linkedin.com/in/fahaamqureshi">LinkedIn</a>
-          <a class="btn glass" href="https://github.com/fahaamqureshi">GitHub</a>
+        <p class="eyebrow enter" style="--delay:0ms">Software engineer · AI, full stack and XR</p>
+        <h1 id="hero-title" class="enter" style="--delay:90ms">I build <em>AI</em>, <em>full&#8209;stack</em> and <em>XR</em> products, and <span class="scribble">ship them<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 16 C 60 6, 120 8, 170 12 S 260 20, 296 8" /></svg></span>.</h1>
+        <p class="lead enter" style="--delay:190ms">I'm Fahaam Qureshi. RAG systems with 1,200+ tests, a live multiplayer game on Google Play, and VR for multinational clients.</p>
+        <div class="cta enter" style="--delay:270ms">
+          <a class="btn btn-solid" href="#work">See the work <span class="arr down">↓</span></a>
+          <a class="btn glass" href="mailto:fahaamtqureshi@gmail.com">Email me</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -63,127 +66,162 @@
         <img class="chrome-fallback" src="assets/fq.svg" alt="">
       </div>
     </div>
+    <dl class="wrap hero-meta enter" style="--delay:340ms">
+      <div><dt>Based in</dt><dd>Islamabad · <time id="clock-hero">--:--</time> PKT</dd></div>
+      <div><dt>Now</dt><dd>VR Officer, Blue Bricks</dd></div>
+      <div><dt>Open to</dt><dd>SWE, AI and Unity / XR roles</dd></div>
+      <div class="hide-sm"><dt>Elsewhere</dt><dd><a href="https://github.com/fahaamqureshi">GitHub</a> · <a href="https://www.linkedin.com/in/fahaamqureshi">LinkedIn</a></dd></div>
+    </dl>
   </section>
 
+  <!-- PROOF -->
   <section class="proof wrap" aria-label="Highlights">
     <div><strong data-count="10" data-suffix="+">10+</strong><span>client projects since 2021</span></div>
     <div><strong data-count="1200" data-suffix="+">1,200+</strong><span>tests on a production RAG system</span></div>
-    <div><strong data-count="60" data-suffix=" FPS">60 FPS</strong><span>live multiplayer game on Android</span></div>
-    <div><strong data-count="3">3</strong><span>disciplines: AI, web, XR</span></div>
+    <div><strong data-count="60" data-suffix=" fps">60 fps</strong><span>live multiplayer game on Android</span></div>
+    <div><strong data-count="3">3</strong><span>disciplines: AI, web and XR</span></div>
   </section>
 
-  <!-- Work: filter by category; Glass lens magnifies the project visuals -->
-  <section id="work" class="wrap" aria-labelledby="work-title">
-    <div class="section-head">
-      <h2 id="work-title">Selected work</h2>
-      <div class="tabs glass" role="tablist" aria-label="Filter projects by category">
-        <span class="tab-pill" aria-hidden="true"></span>
-        <button role="tab" aria-selected="true" data-filter="all">All</button>
-        <button role="tab" aria-selected="false" data-filter="ai">AI &amp; LLMs</button>
-        <button role="tab" aria-selected="false" data-filter="web">Full stack &amp; web</button>
-        <button role="tab" aria-selected="false" data-filter="xr">Games &amp; XR</button>
-      </div>
-    </div>
+  <!-- 01 WORK. Four featured projects as wide alternating cards. Glass lens over the visuals. -->
+  <section id="work" class="sec wrap" aria-labelledby="work-title">
+    <header class="sec-head">
+      <p class="sec-n">01</p>
+      <div><h2 id="work-title">Selected work</h2><p class="sec-sub">Four projects, one from each thing I do: AI, games, the web and XR.</p></div>
+    </header>
 
     <div class="featured" id="glass">
-      <div class="grid" id="featured-grid">
-        <article class="card glass" data-cat="ai">
-          <img class="shot" src="assets/site-onemuslim.webp" width="860" height="560" loading="lazy" alt="An open book drawn as a glowing 3D wireframe">
-          <div class="card-body">
+      <div class="feat-list" id="featured-grid">
+        <article class="feat glass" data-tip="See how it works ↓" data-href="#inside">
+          <div class="feat-media"><img class="shot" src="assets/site-onemuslim.webp" width="860" height="560" loading="lazy" alt="An open book drawn as a glowing 3D wireframe"></div>
+          <div class="feat-body">
             <p class="cat">AI &amp; LLMs</p>
             <h3>OneMuslim AI</h3>
-            <p>An evidence-first Islamic knowledge assistant. It answers only from verified Qur'an, hadith and tafsir text, with exact cited quotes. I built ingestion, chunking, BM25 + dense retrieval with RRF and reranking, claim validation, streaming chat and role-based auth.</p>
-            <p class="proof-line">1,200+ tests · Docker Compose · CI</p>
+            <p>An evidence-first Islamic knowledge assistant. It answers only from verified Qur'an, hadith and tafsir text, and quotes its sources exactly.</p>
+            <ul class="facts"><li><b>1,200+</b> tests</li><li>Hybrid retrieval + reranking</li><li>Claim validation</li></ul>
             <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini</li><li>Docker</li></ul>
+            <p class="links"><a href="#inside">How it works <span class="arr down">↓</span></a></p>
           </div>
         </article>
 
-        <article class="card glass" data-cat="xr">
-          <img class="shot" src="assets/site-spade.webp" width="860" height="560" loading="lazy" alt="A spade symbol drawn in ASCII characters, turning in 3D">
-          <div class="card-body">
-            <p class="cat">Games &amp; XR</p>
+        <article class="feat glass flip" data-tip="Play on Google Play ↗" data-href="https://play.google.com/store/apps/details?id=com.fivelights.trumproyale">
+          <div class="feat-media"><img class="shot" src="assets/site-spade.webp" width="860" height="560" loading="lazy" alt="A spade symbol drawn in ASCII characters, turning in 3D"></div>
+          <div class="feat-body">
+            <p class="cat">Games</p>
             <h3>Rungg Royale</h3>
-            <p>A live multiplayer card game on Google Play, published through Five Lights Studio: matchmaking, 5 game modes, leaderboard, ads, in-app purchases, Google Sign-In and crash reporting.</p>
-            <p class="proof-line">Stable 60 FPS on Android after profiling</p>
+            <p>A live multiplayer card game on Google Play, published through Five Lights Studio. Matchmaking, 5 game modes, a leaderboard, ads, in-app purchases and Google Sign-In.</p>
+            <ul class="facts"><li><b>60 fps</b> on Android</li><li>Live on Play Store</li><li>Online multiplayer</li></ul>
             <ul class="tags"><li>Unity</li><li>C#</li><li>Firebase</li><li>AdMob</li></ul>
-            <p class="links"><a href="https://play.google.com/store/apps/details?id=com.fivelights.trumproyale">Google Play ↗</a></p>
+            <p class="links"><a href="https://play.google.com/store/apps/details?id=com.fivelights.trumproyale">Google Play <span class="arr">↗</span></a></p>
           </div>
         </article>
 
-        <article class="card glass" data-cat="web">
-          <img class="shot" src="assets/site-blueprint.webp" width="860" height="560" loading="lazy" alt="A house drawn as a glowing 3D wireframe">
-          <div class="card-body">
+        <article class="feat glass" data-tip="Try the live demo ↗" data-href="https://blueprint-to-life.vercel.app">
+          <div class="feat-media"><img class="shot" src="assets/site-blueprint.webp" width="860" height="560" loading="lazy" alt="A house drawn as a glowing 3D wireframe"></div>
+          <div class="feat-body">
             <p class="cat">Full stack &amp; web</p>
             <h3>Blueprint to Life</h3>
-            <p>Turns a photographed floor plan, image or PDF into an editable 3D model you can view in browser AR. Image processing in Web Workers, OCR and GLB export, gated by Playwright tests and corpus evals.</p>
+            <p>Turns a photographed floor plan, image or PDF into an editable 3D model you can view in browser AR.</p>
+            <ul class="facts"><li>Web Workers + OCR</li><li>GLB export</li><li>Playwright + corpus evals</li></ul>
             <ul class="tags"><li>JavaScript</li><li>Three.js</li><li>OCR</li><li>Vercel</li></ul>
-            <p class="links"><a href="https://blueprint-to-life.vercel.app">Live demo ↗</a></p>
+            <p class="links"><a href="https://blueprint-to-life.vercel.app">Live demo <span class="arr">↗</span></a></p>
           </div>
         </article>
 
-        <article class="card glass" data-cat="xr">
-          <img class="shot" src="assets/site-vr.webp" width="860" height="560" loading="lazy" alt="Stroke Rehab VR gameplay: red and blue sabers and a directional target">
-          <div class="card-body">
-            <p class="cat">Games &amp; XR</p>
+        <article class="feat glass flip" data-tip="View the code ↗" data-href="https://github.com/fahaamqureshi/stroke-rehab-vr">
+          <div class="feat-media"><img class="shot" src="assets/site-vr.webp" width="860" height="560" loading="lazy" alt="Stroke Rehab VR gameplay: red and blue sabers and a directional target"></div>
+          <div class="feat-body">
+            <p class="cat">XR</p>
             <h3>Stroke Rehab VR</h3>
-            <p>My final year project: an upper-limb therapy game for Meta Quest with rhythm-based reach and strike exercises, adjustable difficulty, physics-based grasp and saved session summaries. Signed APK for Quest 2, 3 and 3S.</p>
+            <p>My final-year project: an upper-limb therapy game for Meta Quest, with rhythm-based reach and strike exercises and saved session summaries.</p>
+            <ul class="facts"><li>Quest 2, 3 and 3S</li><li>Physics-based grasp</li><li>Signed APK release</li></ul>
             <ul class="tags"><li>Unity 6</li><li>C#</li><li>OpenXR</li><li>Meta XR SDK</li></ul>
-            <p class="links"><a href="https://github.com/fahaamqureshi/stroke-rehab-vr">Code ↗</a><a href="https://github.com/fahaamqureshi/stroke-rehab-vr/releases/tag/v1.0.0">APK ↗</a></p>
+            <p class="links"><a href="https://github.com/fahaamqureshi/stroke-rehab-vr">Code <span class="arr">↗</span></a><a href="https://github.com/fahaamqureshi/stroke-rehab-vr/releases/tag/v1.0.0">APK <span class="arr">↗</span></a></p>
           </div>
         </article>
       </div>
     </div>
-
-    <ul class="more" aria-label="More projects">
-      <li data-cat="ai"><span class="more-title">Raavi</span><span class="more-desc">YouTube transcription and report SaaS in production. English and Urdu transcripts and summaries, realtime React UI, Cloud Run workers.</span><span class="cat">AI &amp; LLMs</span></li>
-      <li data-cat="ai"><span class="more-title">Text-humanization LLM</span><span class="more-desc">Fine-tuned an open-weight model and deployed it on AWS with PyTorch and Hugging Face.</span><span class="cat">AI &amp; LLMs</span></li>
-      <li data-cat="web"><span class="more-title">Menu 360</span><span class="more-desc">3D restaurant menu product: Flutter admin app, Firebase web app and Unity WebGL menu, with Meshy AI turning dish photos into 3D models.</span><span class="cat">Full stack &amp; web</span></li>
-      <li data-cat="web"><span class="more-title">London route optimizer</span><span class="more-desc">Traffic-aware routing for 50+ stops for a client, in React, TypeScript, Node.js and Google Maps.</span><span class="cat">Full stack &amp; web</span></li>
-      <li data-cat="xr"><span class="more-title">ArchVerse VR</span><span class="more-desc">Scans blueprints and floor plans and shows the building in 3D on Meta Quest.</span><span class="cat">Games &amp; XR</span></li>
-    </ul>
   </section>
 
-  <!-- Exploded view: the layers of OneMuslim AI pull apart as you scroll -->
+  <!-- 02 DEEP DIVE. Exploded view: the product comes apart into labelled layers, then goes back together. -->
   <section id="inside" class="explode" aria-labelledby="inside-title">
     <div class="explode-sticky wrap">
       <div class="explode-copy">
-        <p class="label">Inside OneMuslim AI</p>
-        <h2 id="inside-title">One answer, <em>five layers</em>.</h2>
+        <header class="sec-head tight">
+          <p class="sec-n">02</p>
+          <div><h2 id="inside-title">Inside OneMuslim AI: one answer, <em>five layers</em>.</h2><p class="sec-sub">Scroll to take it apart.</p></div>
+        </header>
         <ol class="steps">
-        <li data-i="0"><span class="step-n">01</span><div><h3>Interface</h3><p>Streaming chat with role-based auth. Answers arrive token by token, each with its sources.</p><span class="step-tag">Streaming · Auth</span></div></li>
-        <li data-i="1"><span class="step-n">02</span><div><h3>API</h3><p>FastAPI service that runs the pipeline and streams results back.</p><span class="step-tag">FastAPI · Docker</span></div></li>
-        <li data-i="2"><span class="step-n">03</span><div><h3>Retrieval</h3><p>BM25 keyword search and dense embeddings, fused with RRF, then reranked.</p><span class="step-tag">BM25 · Dense · RRF</span></div></li>
-        <li data-i="3"><span class="step-n">04</span><div><h3>Validation</h3><p>Every claim is checked against the exact quoted source text before it is shown.</p><span class="step-tag">Claim checks</span></div></li>
-        <li data-i="4"><span class="step-n">05</span><div><h3>Knowledge</h3><p>Verified Qur'an, hadith and tafsir text, ingested and chunked into PostgreSQL.</p><span class="step-tag">PostgreSQL · Ingestion</span></div></li>
+          <li data-i="0"><span class="step-n">01</span><div><h3>Interface</h3><p>Streaming chat with role-based auth. Answers arrive token by token, each with its sources.</p><span class="step-tag">Streaming · Auth</span></div></li>
+          <li data-i="1"><span class="step-n">02</span><div><h3>API</h3><p>A FastAPI service that runs the pipeline and streams results back.</p><span class="step-tag">FastAPI · Docker</span></div></li>
+          <li data-i="2"><span class="step-n">03</span><div><h3>Retrieval</h3><p>BM25 keyword search and dense embeddings, fused with RRF, then reranked.</p><span class="step-tag">BM25 · Dense · RRF</span></div></li>
+          <li data-i="3"><span class="step-n">04</span><div><h3>Validation</h3><p>Every claim is checked against the exact quoted source text before it is shown.</p><span class="step-tag">Claim checks</span></div></li>
+          <li data-i="4"><span class="step-n">05</span><div><h3>Knowledge</h3><p>Verified Qur'an, hadith and tafsir text, ingested and chunked into PostgreSQL.</p><span class="step-tag">PostgreSQL · Ingestion</span></div></li>
         </ol>
-        <p class="explode-foot">Held together by <strong>1,200+ tests</strong>, Docker Compose and CI.</p>
       </div>
       <div class="explode-stage" aria-hidden="true">
         <div class="stack3d">
-        <div class="xl" data-i="0"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>01</span>Interface</p></div>
-        <div class="xl" data-i="1"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>02</span>API</p></div>
-        <div class="xl" data-i="2"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>03</span>Retrieval</p></div>
-        <div class="xl" data-i="3"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>04</span>Validation</p></div>
-        <div class="xl" data-i="4"><div class="plane"><span class="plane-grid"></span></div><p class="xl-label"><span>05</span>Knowledge</p></div>
+          <div class="xl"><div class="plane"><span class="plane-grid"></span><span class="ui-bar"></span><span class="ui-msg a"></span><span class="ui-msg b"></span><span class="ui-msg c"></span><span class="ui-in"></span></div><p class="xl-label"><span>01</span>Interface</p></div>
+          <div class="xl"><div class="plane"><span class="plane-grid"></span><span class="code"><i style="--w:70%"></i><i style="--w:45%"></i><i style="--w:82%"></i><i style="--w:38%"></i><i style="--w:60%"></i></span></div><p class="xl-label"><span>02</span>API</p></div>
+          <div class="xl"><div class="plane"><span class="plane-grid"></span><span class="dots"><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i></span></div><p class="xl-label"><span>03</span>Retrieval</p></div>
+          <div class="xl"><div class="plane"><span class="plane-grid"></span><span class="checks"><i></i><i></i><i></i></span></div><p class="xl-label"><span>04</span>Validation</p></div>
+          <div class="xl"><div class="plane"><span class="plane-grid"></span><span class="db"><i></i><i></i><i></i></span></div><p class="xl-label"><span>05</span>Knowledge</p></div>
         </div>
+        <p class="explode-done">One answer · 1,200+ tests · Docker Compose · CI</p>
       </div>
     </div>
   </section>
 
-  <section id="experience" class="wrap" aria-labelledby="exp-title">
-    <h2 id="exp-title">Experience</h2>
+  <!-- 03 INDEX. Every project, filterable by category, with a preview that follows the cursor. -->
+  <section id="index" class="sec wrap" aria-labelledby="index-title">
+    <header class="sec-head">
+      <p class="sec-n">03</p>
+      <div class="sec-head-row">
+        <div><h2 id="index-title">Index</h2><p class="sec-sub">Everything I've shipped, by category.</p></div>
+        <div class="tabs glass" role="tablist" aria-label="Filter projects by category">
+          <span class="tab-pill" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-filter="all">All <sup>9</sup></button>
+          <button role="tab" aria-selected="false" data-filter="ai">AI &amp; LLMs <sup>3</sup></button>
+          <button role="tab" aria-selected="false" data-filter="web">Full stack &amp; web <sup>3</sup></button>
+          <button role="tab" aria-selected="false" data-filter="xr">Games &amp; XR <sup>3</sup></button>
+        </div>
+      </div>
+    </header>
+    <ol class="index" aria-label="All projects">
+      <li data-cat="ai" data-preview="assets/site-onemuslim.webp"><span class="ix-name">OneMuslim AI</span><span class="ix-desc">Evidence-first knowledge assistant with cited answers</span><span class="ix-cat">AI &amp; LLMs</span><a class="ix-go" href="#inside">Deep dive <span class="arr down">↓</span></a></li>
+      <li data-cat="ai"><span class="ix-name">Raavi</span><span class="ix-desc">YouTube transcription and report SaaS, English and Urdu, on Cloud Run</span><span class="ix-cat">AI &amp; LLMs</span><span class="ix-go muted">In production</span></li>
+      <li data-cat="ai"><span class="ix-name">Text-humanization LLM</span><span class="ix-desc">Fine-tuned open-weight model, deployed on AWS</span><span class="ix-cat">AI &amp; LLMs</span><span class="ix-go muted">Deployed</span></li>
+      <li data-cat="web" data-preview="assets/site-blueprint.webp"><span class="ix-name">Blueprint to Life</span><span class="ix-desc">Floor plan to 3D and browser AR</span><span class="ix-cat">Full stack &amp; web</span><a class="ix-go" href="https://blueprint-to-life.vercel.app">Live demo <span class="arr">↗</span></a></li>
+      <li data-cat="web"><span class="ix-name">Menu 360</span><span class="ix-desc">3D restaurant menus: Flutter admin, Firebase web, Unity WebGL, Meshy AI</span><span class="ix-cat">Full stack &amp; web</span><span class="ix-go muted">Client project</span></li>
+      <li data-cat="web"><span class="ix-name">London route optimizer</span><span class="ix-desc">Traffic-aware routing for 50+ stops, React, Node.js and Google Maps</span><span class="ix-cat">Full stack &amp; web</span><span class="ix-go muted">Client project</span></li>
+      <li data-cat="xr" data-preview="assets/site-spade.webp"><span class="ix-name">Rungg Royale</span><span class="ix-desc">Live multiplayer card game, 60 fps on Android</span><span class="ix-cat">Games &amp; XR</span><a class="ix-go" href="https://play.google.com/store/apps/details?id=com.fivelights.trumproyale">Google Play <span class="arr">↗</span></a></li>
+      <li data-cat="xr" data-preview="assets/site-vr.webp"><span class="ix-name">Stroke Rehab VR</span><span class="ix-desc">Upper-limb therapy game for Meta Quest</span><span class="ix-cat">Games &amp; XR</span><a class="ix-go" href="https://github.com/fahaamqureshi/stroke-rehab-vr">Code <span class="arr">↗</span></a></li>
+      <li data-cat="xr"><span class="ix-name">ArchVerse VR</span><span class="ix-desc">Blueprints and floor plans shown as buildings on Meta Quest</span><span class="ix-cat">Games &amp; XR</span><span class="ix-go muted">Prototype</span></li>
+    </ol>
+    <div class="ix-preview" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <!-- 04 EXPERIENCE -->
+  <section id="experience" class="sec wrap" aria-labelledby="exp-title">
+    <header class="sec-head">
+      <p class="sec-n">04</p>
+      <div><h2 id="exp-title">Experience</h2><p class="sec-sub">Five years of shipping for studios, startups and clients.</p></div>
+    </header>
     <ol class="exp">
-      <li><span class="when">2026 - now</span><div><h3>VR Officer, <span>Blue Bricks (Blue Group of Companies)</span></h3><p>360-degree VR tours and XR showcases from architectural renders. Delivered 2 projects in parallel and presented them live to multinational clients.</p></div></li>
-      <li><span class="when">2026</span><div><h3>Unity Developer, <span>WebTronix</span></h3><p>AR systems and VR training simulators, Menu 360, Meshy AI integration, custom MCP servers and AI agents. Retained beyond the initial 3-month term.</p></div></li>
-      <li><span class="when">2023 - now</span><div><h3>Partner and Software Developer, <span>Five Lights Studio</span></h3><p>Published Rungg Royale. 10+ outsourced and contract projects from scoping to release.</p></div></li>
-      <li><span class="when">2021 - 2026</span><div><h3>Software Engineer (Contract), <span>Fiverr and direct clients</span></h3><p>Next.js, React, Node.js and FastAPI apps with auth and LLM features, plus n8n and Zapier automations, for clients in Pakistan and the UK.</p></div></li>
-      <li><span class="when">2024</span><div><h3>Game Developer (Contract), <span>Mindstorm Studios (M-Lab)</span></h3><p>Hyper-casual 2.5D and 3D Unity games: input, game logic, UI and performance fixes.</p></div></li>
-      <li><span class="when">2021 - 2026</span><div><h3>BS Computer Games Development, <span>Air University, Islamabad</span></h3><p>Data structures and algorithms, OOP, operating systems, databases, networks, software engineering, AI.</p></div></li>
+      <li><span class="when">2026 - now</span><div><h3>VR Officer <span>· Blue Bricks (Blue Group of Companies)</span></h3><p>360-degree VR tours and XR showcases from architectural renders. Delivered 2 projects in parallel and presented them live to multinational clients.</p></div></li>
+      <li><span class="when">2026</span><div><h3>Unity Developer <span>· WebTronix</span></h3><p>AR systems and VR training simulators, Menu 360, Meshy AI integration, custom MCP servers and AI agents. Retained beyond the initial 3-month term.</p></div></li>
+      <li><span class="when">2023 - now</span><div><h3>Partner and Software Developer <span>· Five Lights Studio</span></h3><p>Published Rungg Royale. 10+ outsourced and contract projects from scoping to release.</p></div></li>
+      <li><span class="when">2021 - 2026</span><div><h3>Software Engineer, contract <span>· Fiverr and direct clients</span></h3><p>Next.js, React, Node.js and FastAPI apps with auth and LLM features, plus n8n and Zapier automations, for clients in Pakistan and the UK.</p></div></li>
+      <li><span class="when">2024</span><div><h3>Game Developer, contract <span>· Mindstorm Studios (M-Lab)</span></h3><p>Hyper-casual 2.5D and 3D Unity games: input, game logic, UI and performance fixes.</p></div></li>
+      <li><span class="when">2021 - 2026</span><div><h3>BS Computer Games Development <span>· Air University, Islamabad</span></h3><p>Data structures and algorithms, OOP, operating systems, databases, networks, software engineering and AI.</p></div></li>
     </ol>
   </section>
 
-  <section id="stack" class="wrap" aria-labelledby="stack-title">
-    <h2 id="stack-title">Stack</h2>
+  <!-- 05 TOOLKIT -->
+  <section id="stack" class="sec wrap" aria-labelledby="stack-title">
+    <header class="sec-head">
+      <p class="sec-n">05</p>
+      <div><h2 id="stack-title">Toolkit</h2><p class="sec-sub">What I reach for, grouped by the kind of work.</p></div>
+    </header>
     <div class="stack">
       <div class="glass"><h3>AI &amp; LLMs</h3><p>RAG, embeddings, hybrid search (BM25 + dense), reranking, evals, LangChain, LangGraph, AI agents, MCP, fine-tuning, Vertex AI, pgvector, Pinecone</p></div>
       <div class="glass"><h3>Full stack &amp; web</h3><p>TypeScript, React, Next.js, Three.js, Node.js, Python, FastAPI, Django, PostgreSQL, MongoDB, Firebase, Supabase, Flutter</p></div>
@@ -192,16 +230,19 @@
     </div>
   </section>
 
-  <!-- Contact: Bubble droplet follows the cursor here -->
+  <!-- 06 CONTACT. Bubble droplet follows the cursor. -->
   <section id="contact" class="contact" aria-labelledby="contact-title">
     <div class="contact-inner wrap" id="bubble-content">
-      <p class="label">Contact</p>
+      <p class="sec-n">06 · Contact</p>
       <h2 id="contact-title">Let's build something <em>real</em>.</h2>
       <p class="lead">Open to software engineering, full stack, AI and Unity / XR roles, in Islamabad or remote.</p>
-      <a class="email" href="mailto:fahaamtqureshi@gmail.com">fahaamtqureshi@gmail.com</a>
+      <div class="email-row">
+        <a class="email" href="mailto:fahaamtqureshi@gmail.com">fahaamtqureshi@gmail.com</a>
+        <button class="copy glass" type="button" data-copy="fahaamtqureshi@gmail.com" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><rect class="c1" x="6.5" y="6.5" width="9" height="9" rx="2"/><path class="c2" d="M4.5 12.5v-6a2 2 0 0 1 2-2h6"/><path class="ok" pathLength="1" d="M5 10.5l3.2 3.2L15 7"/></svg><span class="copy-t">Copy</span></button>
+      </div>
       <div class="cta center">
-        <a class="btn glass" href="https://www.linkedin.com/in/fahaamqureshi">LinkedIn</a>
-        <a class="btn glass" href="https://github.com/fahaamqureshi">GitHub</a>
+        <a class="btn glass" href="https://www.linkedin.com/in/fahaamqureshi">LinkedIn <span class="arr">↗</span></a>
+        <a class="btn glass" href="https://github.com/fahaamqureshi">GitHub <span class="arr">↗</span></a>
       </div>
     </div>
     <canvas id="bubble" class="fx-canvas" aria-hidden="true"></canvas>
@@ -213,10 +254,12 @@
   <div class="foot-row">
     <span>© 2026 Fahaam Tahir Qureshi</span>
     <span>Islamabad <time id="clock">--:--</time> PKT</span>
-    <span>Effects by <a href="https://canvasui.dev">canvasui</a> · <a href="#top">Back to top ↑</a></span>
+    <span>Effects by <a href="https://canvasui.dev">canvasui</a> · <a href="#top">Back to top <span class="arr up">↑</span></a></span>
   </div>
 </footer>
 
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="tip" aria-hidden="true"></div>
 <script src="main.js" defer></script>
 </body>
 </html>
