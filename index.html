@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fahaam Qureshi - Software Engineer, AI, Full Stack and XR</title>
+<meta name="description" content="Software engineer in Islamabad building AI, full stack and XR products: RAG systems with 1,200+ tests, a live multiplayer game on Google Play, and 10+ client projects since 2021.">
+<meta property="og:title" content="Fahaam Qureshi - Software Engineer">
+<meta property="og:description" content="AI, full stack and XR. RAG systems, a live game on Google Play, 10+ client projects since 2021.">
+<meta property="og:image" content="https://fahaamqureshi.github.io/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="assets/fq.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Effects only where they help: a fine pointer, no reduced-motion request.
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('fx');
+  }
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav-wrap">
+  <nav class="nav glass" aria-label="Main">
+    <a class="mark" href="#top" aria-label="Fahaam Qureshi, home">FQ</a>
+    <div class="nav-links">
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <span class="status"><i></i>Open to work</span>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- Hero: Liquid over a dot grid behind, Chrome Object monogram, Heatmap Reveal on load -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" id="liquid" aria-hidden="true">
+      <div class="liquid-content"><img src="assets/grid.svg" alt="" width="1600" height="900"></div>
+    </div>
+    <div class="hero-inner wrap" id="hero-inner">
+      <div class="hero-copy">
+        <p class="label">Software engineer · Islamabad, Pakistan</p>
+        <h1 id="hero-title">Fahaam Qureshi builds <em>AI</em>, <em>full-stack</em> and <em>XR</em> products, and ships them.</h1>
+        <p class="lead">RAG systems with 1,200+ tests. A live multiplayer game on Google Play. VR for multinational clients. 10+ client projects since 2021.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="mailto:fahaamtqureshi@gmail.com">Email me</a>
+          <a class="btn glass" href="https://www.linkedin.com/in/fahaamqureshi">LinkedIn</a>
+          <a class="btn glass" href="https://github.com/fahaamqureshi">GitHub</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <canvas id="chrome"></canvas>
+        <img class="chrome-fallback" src="assets/fq.svg" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="proof wrap" aria-label="Highlights">
+    <div><strong data-count="10" data-suffix="+">10+</strong><span>client projects since 2021</span></div>
+    <div><strong data-count="1200" data-suffix="+">1,200+</strong><span>tests on a production RAG system</span></div>
+    <div><strong data-count="60" data-suffix=" FPS">60 FPS</strong><span>live multiplayer game on Android</span></div>
+    <div><strong data-count="3">3</strong><span>disciplines: AI, web, XR</span></div>
+  </section>
+
+  <!-- Work: filter by category; Glass lens magnifies the project visuals -->
+  <section id="work" class="wrap" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Selected work</h2>
+      <div class="tabs glass" role="tablist" aria-label="Filter projects by category">
+        <span class="tab-pill" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" data-filter="all">All</button>
+        <button role="tab" aria-selected="false" data-filter="ai">AI &amp; LLMs</button>
+        <button role="tab" aria-selected="false" data-filter="web">Full stack &amp; web</button>
+        <button role="tab" aria-selected="false" data-filter="xr">Games &amp; XR</button>
+      </div>
+    </div>
+
+    <div class="featured" id="glass">
+      <div class="grid" id="featured-grid">
+        <article class="card glass" data-cat="ai">
+          <img class="shot" src="assets/site-onemuslim.webp" width="860" height="560" loading="lazy" alt="An open book drawn as a glowing 3D wireframe">
+          <div class="card-body">
+            <p class="cat">AI &amp; LLMs</p>
+            <h3>OneMuslim AI</h3>
+            <p>An evidence-first Islamic knowledge assistant. It answers only from verified Qur'an, hadith and tafsir text, with exact cited quotes. I built ingestion, chunking, BM25 + dense retrieval with RRF and reranking, claim validation, streaming chat and role-based auth.</p>
+            <p class="proof-line">1,200+ tests · Docker Compose · CI</p>
+            <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Gemini</li><li>Docker</li></ul>
+          </div>
+        </article>
+
+        <article class="card glass" data-cat="xr">
+          <img class="shot" src="assets/site-spade.webp" width="860" height="560" loading="lazy" alt="A spade symbol drawn in ASCII characters, turning in 3D">
+          <div class="card-body">
+            <p class="cat">Games &amp; XR</p>
+            <h3>Rungg Royale</h3>
+            <p>A live multiplayer card game on Google Play, published through Five Lights Studio: matchmaking, 5 game modes, leaderboard, ads, in-app purchases, Google Sign-In and crash reporting.</p>
+            <p class="proof-line">Stable 60 FPS on Android after profiling</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Firebase</li><li>AdMob</li></ul>
+            <p class="links"><a href="https://play.google.com/store/apps/details?id=com.fivelights.trumproyale">Google Play ↗</a></p>
+          </div>
+        </article>
+
+        <article class="card glass" data-cat="web">
+          <img class="shot" src="assets/site-blueprint.webp" width="860" height="560" loading="lazy" alt="A house drawn as a glowing 3D wireframe">
+          <div class="card-body">
+            <p class="cat">Full stack &amp; web</p>
+            <h3>Blueprint to Life</h3>
+            <p>Turns a photographed floor plan, image or PDF into an editable 3D model you can view in browser AR. Image processing in Web Workers, OCR and GLB export, gated by Playwright tests and corpus evals.</p>
+            <ul class="tags"><li>JavaScript</li><li>Three.js</li><li>OCR</li><li>Vercel</li></ul>
+            <p class="links"><a href="https://blueprint-to-life.vercel.app">Live demo ↗</a></p>
+          </div>
+        </article>
+
+        <article class="card glass" data-cat="xr">
+          <img class="shot" src="assets/site-vr.webp" width="860" height="560" loading="lazy" alt="Stroke Rehab VR gameplay: red and blue sabers and a directional target">
+          <div class="card-body">
+            <p class="cat">Games &amp; XR</p>
+            <h3>Stroke Rehab VR</h3>
+            <p>My final year project: an upper-limb therapy game for Meta Quest with rhythm-based reach and strike exercises, adjustable difficulty, physics-based grasp and saved session summaries. Signed APK for Quest 2, 3 and 3S.</p>
+            <ul class="tags"><li>Unity 6</li><li>C#</li><li>OpenXR</li><li>Meta XR SDK</li></ul>
+            <p class="links"><a href="https://github.com/fahaamqureshi/stroke-rehab-vr">Code ↗</a><a href="https://github.com/fahaamqureshi/stroke-rehab-vr/releases/tag/v1.0.0">APK ↗</a></p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <ul class="more" aria-label="More projects">
+      <li data-cat="ai"><span class="more-title">Raavi</span><span class="more-desc">YouTube transcription and report SaaS in production. English and Urdu transcripts and summaries, realtime React UI, Cloud Run workers.</span><span class="cat">AI &amp; LLMs</span></li>
+      <li data-cat="ai"><span class="more-title">Text-humanization LLM</span><span class="more-desc">Fine-tuned an open-weight model and deployed it on AWS with PyTorch and Hugging Face.</span><span class="cat">AI &amp; LLMs</span></li>
+      <li data-cat="web"><span class="more-title">Menu 360</span><span class="more-desc">3D restaurant menu product: Flutter admin app, Firebase web app and Unity WebGL menu, with Meshy AI turning dish photos into 3D models.</span><span class="cat">Full stack &amp; web</span></li>
+      <li data-cat="web"><span class="more-title">London route optimizer</span><span class="more-desc">Traffic-aware routing for 50+ stops for a client, in React, TypeScript, Node.js and Google Maps.</span><span class="cat">Full stack &amp; web</span></li>
+      <li data-cat="xr"><span class="more-title">ArchVerse VR</span><span class="more-desc">Scans blueprints and floor plans and shows the building in 3D on Meta Quest.</span><span class="cat">Games &amp; XR</span></li>
+    </ul>
+  </section>
+
+  <section id="experience" class="wrap" aria-labelledby="exp-title">
+    <h2 id="exp-title">Experience</h2>
+    <ol class="exp">
+      <li><span class="when">2026 - now</span><div><h3>VR Officer, <span>Blue Bricks (Blue Group of Companies)</span></h3><p>360-degree VR tours and XR showcases from architectural renders. Delivered 2 projects in parallel and presented them live to multinational clients.</p></div></li>
+      <li><span class="when">2026</span><div><h3>Unity Developer, <span>WebTronix</span></h3><p>AR systems and VR training simulators, Menu 360, Meshy AI integration, custom MCP servers and AI agents. Retained beyond the initial 3-month term.</p></div></li>
+      <li><span class="when">2023 - now</span><div><h3>Partner and Software Developer, <span>Five Lights Studio</span></h3><p>Published Rungg Royale. 10+ outsourced and contract projects from scoping to release.</p></div></li>
+      <li><span class="when">2021 - 2026</span><div><h3>Software Engineer (Contract), <span>Fiverr and direct clients</span></h3><p>Next.js, React, Node.js and FastAPI apps with auth and LLM features, plus n8n and Zapier automations, for clients in Pakistan and the UK.</p></div></li>
+      <li><span class="when">2024</span><div><h3>Game Developer (Contract), <span>Mindstorm Studios (M-Lab)</span></h3><p>Hyper-casual 2.5D and 3D Unity games: input, game logic, UI and performance fixes.</p></div></li>
+      <li><span class="when">2021 - 2026</span><div><h3>BS Computer Games Development, <span>Air University, Islamabad</span></h3><p>Data structures and algorithms, OOP, operating systems, databases, networks, software engineering, AI.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="stack" class="wrap" aria-labelledby="stack-title">
+    <h2 id="stack-title">Stack</h2>
+    <div class="stack">
+      <div class="glass"><h3>AI &amp; LLMs</h3><p>RAG, embeddings, hybrid search (BM25 + dense), reranking, evals, LangChain, LangGraph, AI agents, MCP, fine-tuning, Vertex AI, pgvector, Pinecone</p></div>
+      <div class="glass"><h3>Full stack &amp; web</h3><p>TypeScript, React, Next.js, Three.js, Node.js, Python, FastAPI, Django, PostgreSQL, MongoDB, Firebase, Supabase, Flutter</p></div>
+      <div class="glass"><h3>Games &amp; XR</h3><p>Unity 6, C#, C++, Unreal Engine, OpenXR, Meta XR SDK, XR Interaction Toolkit, 3D math and physics, profiling</p></div>
+      <div class="glass"><h3>Cloud &amp; tooling</h3><p>Google Cloud Run, AWS, Vercel, Docker, GitHub Actions, Playwright, pytest</p></div>
+    </div>
+  </section>
+
+  <!-- Contact: Bubble droplet follows the cursor here -->
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="contact-inner wrap" id="bubble-content">
+      <p class="label">Contact</p>
+      <h2 id="contact-title">Let's build something <em>real</em>.</h2>
+      <p class="lead">Open to software engineering, full stack, AI and Unity / XR roles, in Islamabad or remote.</p>
+      <a class="email" href="mailto:fahaamtqureshi@gmail.com">fahaamtqureshi@gmail.com</a>
+      <div class="cta center">
+        <a class="btn glass" href="https://www.linkedin.com/in/fahaamqureshi">LinkedIn</a>
+        <a class="btn glass" href="https://github.com/fahaamqureshi">GitHub</a>
+      </div>
+    </div>
+    <canvas id="bubble" class="fx-canvas" aria-hidden="true"></canvas>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p class="wordmark" aria-hidden="true">Fahaam Qureshi</p>
+  <div class="foot-row">
+    <span>© 2026 Fahaam Tahir Qureshi</span>
+    <span>Islamabad <time id="clock">--:--</time> PKT</span>
+    <span>Effects by <a href="https://canvasui.dev">canvasui</a> · <a href="#top">Back to top ↑</a></span>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
