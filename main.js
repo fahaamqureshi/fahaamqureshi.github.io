@@ -94,28 +94,8 @@ function drawScribble() {
 if (!fxEnabled) setTimeout(drawScribble, reduceMotion ? 0 : 750);
 setTimeout(drawScribble, 3200); // fail-safe
 
-/* ---------- Scroll reveal: one entrance per container, non-uniform delays ---------- */
+// No fade-up on every section: the load sequence and the exploded drawing are the two motion moments.
 const STAGGER = [0, 70, 120, 160, 190, 215, 235, 250];
-(function reveal() {
-  if (reduceMotion || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    el.classList.add('in');
-    io.unobserve(el);
-    setTimeout(() => el.classList.remove('reveal', 'in'), 1400); // hand back to normal hover styles
-  }), { rootMargin: '0px 0px -10% 0px' });
-  const groups = ['.proof > div', '.sec-head', '.feat', '.index', '.exp', '.stack > div', '.contact-inner > *'];
-  groups.forEach((sel) => {
-    document.querySelectorAll(sel).forEach((el, i, all) => {
-      if (el.getBoundingClientRect().top < innerHeight * 0.9) return; // already on screen at load
-      const siblingsShareParent = all.length > 1 && all[0].parentElement === el.parentElement;
-      el.style.setProperty('--d', `${siblingsShareParent ? STAGGER[Math.min(i, STAGGER.length - 1)] : 0}ms`);
-      el.classList.add('reveal');
-      io.observe(el);
-    });
-  });
-})();
 
 /* ---------- Proof: digits roll into place ---------- */
 (function rollingDigits() {
@@ -167,7 +147,7 @@ const STAGGER = [0, 70, 120, 160, 190, 215, 235, 250];
   });
   if (!finePointer) return;
 
-  document.querySelectorAll('.feat, .stack > div').forEach((el) => {
+  document.querySelectorAll('.feat').forEach((el) => {
     el.classList.add('spot');
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
@@ -389,7 +369,7 @@ if (fxEnabled) {
       heatOut.style.zIndex = '4';
       const heat = safe('heatmap', () => CUI.createHeatmapReveal({ content: heroInner, output: heatOut }, {
         loading: true, layer: 'overlay', background: 'transparent', duration: 1.1, intensity: 0.55, glow: 0.35, grain: 0.15,
-        colors: ['#04110a', '#0a2a17', '#125530', '#16a34a', '#4ade80', '#a7f3c6', '#e9fff1', '#ffffff'],
+        colors: ['#06162a', '#0b2747', '#123d6b', '#245f9a', '#5d93cc', '#ffb547', '#ffe2b0', '#ffffff'],
         onRevealed: () => { drawScribble(); setTimeout(() => { if (heat) heat.destroy(); heatOut.remove(); }, 50); },
       }));
       if (!heat) drawScribble();
@@ -405,8 +385,8 @@ if (fxEnabled) {
 
     // 2. Chrome Object: liquid-chrome FQ monogram.
     safe('chrome', () => CUI.createChromeObject({ canvas: document.getElementById('chrome') }, {
-      src: 'assets/fq.svg', roughness: 0.08, flow: 0.35, flowSpeed: 0.6, dispersion: 0.35, highlight: '#4ade80',
-      environmentIntensity: 1.1, cursorInfluence: 0.7, depth: 0.16, bevel: 0.7, background: '', scale: 2.7,
+      src: 'assets/fq.svg', roughness: 0.08, flow: 0.35, flowSpeed: 0.6, dispersion: 0.35, highlight: '#ffb547',
+      environmentIntensity: 1.1, cursorInfluence: 0.7, depth: 0.16, bevel: 0.7, background: '', scale: 3.2,
       floatIntensity: 0.8, rotationIntensity: 0.5, floatSpeed: 1, orbit: true, zoom: false,
     }));
 
@@ -414,7 +394,7 @@ if (fxEnabled) {
     const liquidHost = document.getElementById('liquid');
     safe('liquid', () => CUI.createLiquid({
       source: hiddenCanvas(), content: liquidHost.querySelector('.liquid-content'), output: overlayCanvas(liquidHost),
-    }, { color: [0.18, 0.55, 0.32], intensity: 0.22, distortion: 0.6, blend: 1, radius: 0.12, force: 1.1, curl: 1.9, densityDissipation: 0.93 }));
+    }, { color: [0.45, 0.62, 0.86], intensity: 0.2, distortion: 0.6, blend: 1, radius: 0.12, force: 1.1, curl: 1.9, densityDissipation: 0.93 }));
 
     // 4. Glass: a lens over the featured projects that zooms into the visuals.
     const glassHost = document.getElementById('glass');
