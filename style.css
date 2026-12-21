@@ -1,5 +1,5 @@
 /* Fahaam Qureshi - portfolio.
-   A drawing set: blueprint ink, paper-white type, pale linework, one amber redline for markup.
+   Graphite and silver: soft charcoal, paper-white type, fine linework, one ice-silver accent that echoes the chrome monogram.
    One type family (Archivo) using its width axis for hierarchy: expanded headlines, normal body, condensed labels.
    Glass only on floating chrome (nav, cards, buttons); text sits on solid surfaces.
    Motion follows Emil Kowalski's rules: strong ease-out, UI under 300ms, exits faster than entrances,
@@ -7,18 +7,18 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0C2340;
-  --surface: #102B4D;
-  --text: #F2F6FB;
-  --body: #CBD8E8;
-  --muted: #A3B6CE;
-  --faint: #8AA0BC;
-  --line: rgba(190, 214, 245, .16);
-  --glass: rgba(190, 214, 245, .05);
-  --glass-solid: rgba(16, 43, 77, .85);
-  --accent: #FFB547;
-  --accent-rgb: 255, 181, 71;
-  --bg-rgb: 12, 35, 64;
+  --bg: #1B1C1F;
+  --surface: #26272B;
+  --text: #F1F1EF;
+  --body: #D0D0D3;
+  --muted: #A9AAAF;
+  --faint: #929399;
+  --line: rgba(255, 255, 255, .1);
+  --glass: rgba(255, 255, 255, .04);
+  --glass-solid: rgba(38, 39, 43, .86);
+  --accent: #C9D6FF;
+  --accent-rgb: 201, 214, 255;
+  --bg-rgb: 27, 28, 31;
   --radius: 12px;
   --r-panel: 4px;
   --hang: 0px;
@@ -375,7 +375,7 @@ h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.02; }
 .hero-copy h1 { max-width: 14ch; }
 .mark { font: expanded 700 17px/1 var(--sans); letter-spacing: -.02em; padding: 14px 8px; }
 .btn-solid { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-@media (hover: hover) and (pointer: fine) { .btn-solid:hover { background: #ffc46e; } }
+@media (hover: hover) and (pointer: fine) { .btn-solid:hover { background: #dbe4ff; } }
 
 /* Section heads: a ruled title strip, like the label band on a drawing sheet. */
 .sec-head { display: block; margin-bottom: 40px; }
@@ -400,9 +400,12 @@ h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.02; }
 .foot a { text-decoration-color: rgba(242, 246, 251, .3); text-underline-offset: 4px; }
 .to-top { text-decoration: none; }
 .when { font-variant-numeric: tabular-nums; }
-/* Line renders sit on the blueprint: their black background drops out, the glowing lines stay. */
-.feat-media:has(.line) { background: var(--bg) url(assets/grid.svg) center / 1400px auto; }
+/* Line renders sit on a fine grid: their black background drops out, the glowing lines stay. */
+.feat-media:has(.line) { background: #141518 url(assets/grid.svg) center / 1400px auto; }
 .shot.line { mix-blend-mode: screen; }
+
+/* Graphite depth: a faint top light on raised surfaces. */
+.feat.glass, .nav.glass, .hero-meta, .stack { background-image: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, 0) 40%); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {

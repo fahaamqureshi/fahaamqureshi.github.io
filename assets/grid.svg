@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
   <defs>
     <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#BED6F5" stroke-opacity="0.07" stroke-width="1"/>
+      <path d="M24 0H0V24" fill="none" stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1"/>
     </pattern>
     <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
       <rect width="120" height="120" fill="url(#minor)"/>
-      <path d="M120 0H0V120" fill="none" stroke="#BED6F5" stroke-opacity="0.14" stroke-width="1"/>
+      <path d="M120 0H0V120" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1"/>
     </pattern>
     <radialGradient id="fade" cx="62%" cy="42%" r="75%">
       <stop offset="0" stop-color="#fff" stop-opacity="1"/>
@@ -13,6 +13,6 @@
     </radialGradient>
     <mask id="m"><rect width="1600" height="900" fill="url(#fade)"/></mask>
   </defs>
-  <rect width="1600" height="900" fill="#0C2340"/>
+  <rect width="1600" height="900" fill="#1B1C1F"/>
   <rect width="1600" height="900" fill="url(#major)" mask="url(#m)"/>
 </svg>

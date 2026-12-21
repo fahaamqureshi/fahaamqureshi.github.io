@@ -369,7 +369,7 @@ if (fxEnabled) {
       heatOut.style.zIndex = '4';
       const heat = safe('heatmap', () => CUI.createHeatmapReveal({ content: heroInner, output: heatOut }, {
         loading: true, layer: 'overlay', background: 'transparent', duration: 1.1, intensity: 0.55, glow: 0.35, grain: 0.15,
-        colors: ['#06162a', '#0b2747', '#123d6b', '#245f9a', '#5d93cc', '#ffb547', '#ffe2b0', '#ffffff'],
+        colors: ['#121316', '#1e2026', '#2c3040', '#4a5370', '#7d8bb5', '#c9d6ff', '#eef2ff', '#ffffff'],
         onRevealed: () => { drawScribble(); setTimeout(() => { if (heat) heat.destroy(); heatOut.remove(); }, 50); },
       }));
       if (!heat) drawScribble();
@@ -385,7 +385,7 @@ if (fxEnabled) {
 
     // 2. Chrome Object: liquid-chrome FQ monogram.
     safe('chrome', () => CUI.createChromeObject({ canvas: document.getElementById('chrome') }, {
-      src: 'assets/fq.svg', roughness: 0.08, flow: 0.35, flowSpeed: 0.6, dispersion: 0.35, highlight: '#ffb547',
+      src: 'assets/fq.svg', roughness: 0.08, flow: 0.35, flowSpeed: 0.6, dispersion: 0.35, highlight: '#c9d6ff',
       environmentIntensity: 1.1, cursorInfluence: 0.7, depth: 0.16, bevel: 0.7, background: '', scale: 3.2,
       floatIntensity: 0.8, rotationIntensity: 0.5, floatSpeed: 1, orbit: true, zoom: false,
     }));
@@ -394,7 +394,7 @@ if (fxEnabled) {
     const liquidHost = document.getElementById('liquid');
     safe('liquid', () => CUI.createLiquid({
       source: hiddenCanvas(), content: liquidHost.querySelector('.liquid-content'), output: overlayCanvas(liquidHost),
-    }, { color: [0.45, 0.62, 0.86], intensity: 0.2, distortion: 0.6, blend: 1, radius: 0.12, force: 1.1, curl: 1.9, densityDissipation: 0.93 }));
+    }, { color: [0.72, 0.76, 0.86], intensity: 0.16, distortion: 0.6, blend: 1, radius: 0.12, force: 1.1, curl: 1.9, densityDissipation: 0.93 }));
 
     // 4. Glass: a lens over the featured projects that zooms into the visuals.
     const glassHost = document.getElementById('glass');
